@@ -1,10 +1,10 @@
-# NYE 2026 Countdown Timer 🎉
+# NYE Countdown Timer 🎉
 
 A beautiful, responsive New Year's Eve countdown timer built with Vue 3 and Vite. Features a stunning dark/light mode, fireworks celebration at midnight, and automatic timezone detection.
 
 ## Features
 
-- ⏱️ Real-time countdown to New Year 2026
+- ⏱️ Real-time countdown to the New Year
 - 🌙 Dark/Light mode toggle
 - 🎆 Fireworks animation when the countdown reaches zero
 - 🌍 Automatic timezone detection
@@ -18,11 +18,10 @@ A beautiful, responsive New Year's Eve countdown timer built with Vue 3 and Vite
 To change the countdown target date, edit the `targetDate` constant in `src/App.vue`:
 
 ```javascript
-// Target date: midnight January 1, 2026 (no timezone suffix, treated as local)
-const targetDate = new Date('2026-01-01T00:00:00').getTime()
+const targetDate = new Date('2027-01-01T00:00:00')
 ```
 
-Change `'2026-01-01T00:00:00'` to your desired date in `YYYY-MM-DDTHH:MM:SS` format.
+Use the `YYYY-MM-DDTHH:MM:SS` format. The year shown throughout the app is taken from this date.
 
 ---
 

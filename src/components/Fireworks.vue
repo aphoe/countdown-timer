@@ -1,6 +1,10 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
 
+defineProps({
+  year: { type: Number, required: true }
+})
+
 const canvasRef = ref(null)
 let ctx = null
 let animationId = null
@@ -204,7 +208,7 @@ onUnmounted(() => {
           Happy New Year!
         </h1>
         <p class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold text-white/90 celebration-subtext font-display">
-          Welcome to 2026
+          Welcome to {{ year }}
         </p>
         <div class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl mt-4 sm:mt-6 md:mt-8">
           🎉🎊🥳🎆✨

@@ -39,19 +39,23 @@ const fetchServerTime = async () => {
   }
 }
 
-// Target date: midnight January 1, 2026 (no timezone suffix, treated as local)
-const targetDate = new Date('2026-01-01T00:00:00').getTime()
+// Target date (no timezone suffix, treated as local). The displayed year comes from this.
+const targetDate = new Date('2027-01-01T00:00:00')
+const targetYear = targetDate.getFullYear()
+
+document.title = `New Year ${targetYear} Countdown`
 
 const timeLeft = computed(() => {
   // Use server-adjusted time
   const adjustedNow = now.value + serverOffset.value
-  const diff = targetDate - adjustedNow
+  const diff = targetDate.getTime() - adjustedNow
   
   if (diff <= 0) {
     isNewYear.value = true
     return { days: 0, hours: 0, minutes: 0, seconds: 0 }
   }
   
+  isNewYear.value = false
   const days = Math.floor(diff / (1000 * 60 * 60 * 24))
   const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))
   const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))
@@ -108,7 +112,7 @@ onUnmounted(() => {
 <template>
   <div :class="['fixed inset-0 flex flex-col overflow-hidden transition-colors duration-300', isDarkMode ? 'bg-background-dark text-white' : 'bg-background-light text-slate-900']">
     <!-- Fireworks overlay -->
-    <Fireworks v-if="isNewYear" />
+    <Fireworks v-if="isNewYear" :year="targetYear" />
     
     <!-- Background Gradient Mesh -->
     <div class="fixed inset-0 pointer-events-none bg-gradient-mesh z-0"></div>
@@ -120,7 +124,7 @@ onUnmounted(() => {
         <div class="text-primary animate-pulse-slow">
           <span class="material-symbols-outlined text-2xl sm:text-3xl">celebration</span>
         </div>
-        <h1 class="text-lg sm:text-xl font-bold tracking-tight font-display">NYE 2026</h1>
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight font-display">NYE {{ targetYear }}</h1>
       </div>
       <button @click="toggleDarkMode"
               class="flex items-center justify-center p-2 rounded-lg transition-colors bg-transparent text-white hover:text-primary">
@@ -142,11 +146,11 @@ onUnmounted(() => {
             <span class="text-primary text-glow">Happy New Year!</span>
           </template>
           <template v-else>
-            NEW YEAR <span class="text-primary text-glow">2026</span>
+            NEW YEAR <span class="text-primary text-glow">{{ targetYear }}</span>
           </template>
         </h2>
         <p :class="isDarkMode ? 'text-slate-400' : 'text-slate-500'" class="max-w-xl mx-auto text-sm sm:text-base md:text-lg px-2">
-          {{ isNewYear ? 'Welcome to 2026! May this year bring you joy, success, and endless possibilities.' : 'The future is approaching. Join us as we count down to a new beginning.' }}
+          {{ isNewYear ? `Welcome to ${targetYear}! May this year bring you joy, success, and endless possibilities.` : 'The future is approaching. Join us as we count down to a new beginning.' }}
         </p>
       </div>
 
