@@ -208,15 +208,15 @@ onUnmounted(() => {
     <canvas ref="canvasRef" class="absolute inset-0"></canvas>
     
     <!-- Celebration Text Overlay -->
-    <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-4">
+    <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-4 pb-20">
       <div class="text-center space-y-3 sm:space-y-4 md:space-y-6 animate-pulse-text">
-        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-white celebration-text font-display tracking-tighter">
+        <h1 class="celebration-title font-bold text-white celebration-text font-display tracking-tighter">
           Happy New Year!
         </h1>
-        <p class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold text-white/90 celebration-subtext font-display">
+        <p class="celebration-welcome font-semibold text-white/90 celebration-subtext font-display">
           Welcome to {{ year }}
         </p>
-        <div class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl mt-4 sm:mt-6 md:mt-8">
+        <div class="celebration-emoji">
           🎉🎊🥳🎆✨
         </div>
       </div>
@@ -227,6 +227,22 @@ onUnmounted(() => {
 <style scoped>
 canvas {
   background: transparent;
+}
+
+/* Limited by both screen width and height so the text always fits */
+.celebration-title {
+  font-size: min(9vw, 15dvh, 6rem);
+  line-height: 1.1;
+}
+
+.celebration-welcome {
+  font-size: min(5vw, 7dvh, 2.25rem);
+  line-height: 1.3;
+}
+
+.celebration-emoji {
+  font-size: min(8vw, 10dvh, 3.75rem);
+  line-height: 1.4;
 }
 
 .celebration-text {
