@@ -9,6 +9,7 @@ const userTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone
 const serverTime = ref(null)
 const now = ref(Date.now())
 const isNewYear = ref(false)
+const fireworksRef = ref(null)
 const isDarkMode = ref(true)
 const isLoading = ref(true)
 const serverOffset = ref(0) // Difference between server time and local time
@@ -112,7 +113,7 @@ onUnmounted(() => {
 <template>
   <div :class="['fixed inset-0 flex flex-col overflow-hidden transition-colors duration-300', isDarkMode ? 'bg-background-dark text-white' : 'bg-background-light text-slate-900']">
     <!-- Fireworks overlay -->
-    <Fireworks v-if="isNewYear" :year="targetYear" />
+    <Fireworks v-if="isNewYear" ref="fireworksRef" :year="targetYear" />
     
     <!-- Background Gradient Mesh -->
     <div class="fixed inset-0 pointer-events-none bg-gradient-mesh z-0"></div>
@@ -204,16 +205,16 @@ onUnmounted(() => {
           </div>
         </div>
       </div>
-
-      <!-- Celebrate Button (when it's New Year) -->
-      <div v-if="isNewYear" class="mt-6 sm:mt-8 md:mt-12 flex flex-col items-center gap-3">
-        <button @click="isNewYear = false; setTimeout(() => isNewYear = true, 100)"
-                class="group relative flex items-center justify-center gap-2 sm:gap-3 px-6 sm:px-8 md:px-10 py-3 sm:py-4 bg-primary text-white rounded-lg sm:rounded-xl font-bold text-sm sm:text-base tracking-wide overflow-hidden transition-transform active:scale-95 hover:shadow-xl hover:shadow-primary/50">
-          <span class="material-symbols-outlined text-xl sm:text-2xl">celebration</span>
-          <span>MORE FIREWORKS!</span>
-        </button>
-      </div>
     </main>
+
+    <!-- Celebrate Button (when it's New Year), layered above the fireworks overlay -->
+    <div v-if="isNewYear" class="fixed inset-x-0 bottom-8 sm:bottom-12 z-[60] flex justify-center">
+      <button @click="fireworksRef?.launch()"
+              class="group relative flex items-center justify-center gap-2 sm:gap-3 px-6 sm:px-8 md:px-10 py-3 sm:py-4 bg-primary text-white rounded-lg sm:rounded-xl font-bold text-sm sm:text-base tracking-wide overflow-hidden transition-transform active:scale-95 hover:shadow-xl hover:shadow-primary/50">
+        <span class="material-symbols-outlined text-xl sm:text-2xl">celebration</span>
+        <span>MORE FIREWORKS!</span>
+      </button>
+    </div>
 
     <!-- Minimal Footer -->
     <footer class="relative z-10 py-4 px-6 text-center"

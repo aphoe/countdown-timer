@@ -137,6 +137,15 @@ const createFirework = () => {
   fireworks.push(new Firework(x, targetY, color))
 }
 
+// Launch a staggered burst of fireworks
+const launch = () => {
+  for (let i = 0; i < 5; i++) {
+    setTimeout(createFirework, i * 200)
+  }
+}
+
+defineExpose({ launch })
+
 const animate = () => {
   ctx.fillStyle = 'rgba(20, 17, 24, 0.2)'
   ctx.fillRect(0, 0, window.innerWidth, window.innerHeight)
@@ -181,10 +190,7 @@ onMounted(() => {
   
   window.addEventListener('resize', handleResize)
   
-  // Create initial fireworks
-  for (let i = 0; i < 5; i++) {
-    setTimeout(createFirework, i * 200)
-  }
+  launch()
   
   animate()
 })
