@@ -119,7 +119,8 @@ onUnmounted(() => {
         <h1 class="text-lg sm:text-xl font-bold tracking-tight font-display">NYE {{ targetYear }}</h1>
       </div>
       <button @click="toggleDarkMode"
-              class="flex items-center justify-center p-2 rounded-lg transition-colors bg-transparent text-white hover:text-primary">
+              class="flex items-center justify-center p-2 rounded-lg transition-colors bg-transparent hover:text-primary"
+              :class="isDarkMode ? 'text-white' : 'text-slate-900'">
         <span class="material-symbols-outlined text-[20px]">{{ isDarkMode ? 'light_mode' : 'dark_mode' }}</span>
       </button>
     </nav>
@@ -158,7 +159,7 @@ onUnmounted(() => {
               {{ timeLeft.days }}
             </span>
             <span class="timer-label mt-1 font-semibold uppercase tracking-wider sm:tracking-[0.2em]"
-                  :class="isDarkMode ? 'text-slate-500' : 'text-slate-400'">Days</span>
+                  :class="isDarkMode ? 'text-slate-400' : 'text-slate-500'">Days</span>
           </div>
 
           <!-- Hours -->
@@ -170,7 +171,7 @@ onUnmounted(() => {
               {{ padNumber(timeLeft.hours) }}
             </span>
             <span class="timer-label mt-1 font-semibold uppercase tracking-wider sm:tracking-[0.2em]"
-                  :class="isDarkMode ? 'text-slate-500' : 'text-slate-400'">Hours</span>
+                  :class="isDarkMode ? 'text-slate-400' : 'text-slate-500'">Hours</span>
           </div>
 
           <!-- Minutes -->
@@ -182,7 +183,7 @@ onUnmounted(() => {
               {{ padNumber(timeLeft.minutes) }}
             </span>
             <span class="timer-label mt-1 font-semibold uppercase tracking-wider sm:tracking-[0.2em]"
-                  :class="isDarkMode ? 'text-slate-500' : 'text-slate-400'">Minutes</span>
+                  :class="isDarkMode ? 'text-slate-400' : 'text-slate-500'">Minutes</span>
           </div>
 
           <!-- Seconds -->
@@ -210,7 +211,7 @@ onUnmounted(() => {
     <!-- Minimal Footer -->
     <footer class="app-bar relative z-10 py-4 px-6 text-center"
             :class="isDarkMode ? 'border-t border-white/5' : 'border-t border-gray-200'">
-      <p class="text-sm font-medium text-white">Made with <span class="text-primary">❤️</span> for <span class="text-primary font-semibold">Ilerioluwa Legunsen</span></p>
+      <p class="text-sm font-medium" :class="isDarkMode ? 'text-white' : 'text-slate-900'">Made with <span class="text-primary">❤️</span> for <span class="text-primary font-semibold">Ilerioluwa Legunsen</span></p>
     </footer>
   </div>
 </template>
